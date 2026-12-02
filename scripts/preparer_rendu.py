@@ -23,29 +23,33 @@ EDGE = [
     Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
 ]
 
+# Mise en page des PDF : Calibri, noir et gris fonce, titres centres sans soulignement.
+# Grand titre 16 pt, titres de partie 14 pt, texte 12 pt.
 STYLE = """
-@page { size: A4; margin: 18mm 16mm; }
-body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1a1a1a; }
-h1 { font-size: 19pt; color: #1f3864; border-bottom: 2px solid #1f3864; padding-bottom: 4px; }
-h2 { font-size: 14pt; color: #1f3864; margin-top: 18px; page-break-after: avoid; }
-h3 { font-size: 11.5pt; color: #2e5597; page-break-after: avoid; }
-table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 9pt; page-break-inside: avoid; }
-th, td { border: 1px solid #9aa7b8; padding: 4px 6px; vertical-align: top; text-align: left; }
-th { background: #dce6f2; }
-code { font-family: Consolas, monospace; font-size: 8.8pt; background: #f2f4f7; padding: 0 2px; }
-pre { background: #f2f4f7; padding: 8px; font-size: 8.3pt; white-space: pre-wrap; page-break-inside: avoid; }
-pre code { background: none; }
-img { max-width: 100%; border: 1px solid #ccd; margin: 6px 0; page-break-inside: avoid; }
-blockquote { border-left: 3px solid #2e5597; margin: 8px 0; padding: 2px 10px; color: #333; background: #f6f8fb; }
+@page { size: A4; margin: 20mm 18mm; }
+body { font-family: Calibri, "Carlito", Arial, sans-serif; font-size: 12pt; line-height: 1.35; color: #000; }
+h1, h2, h3 { text-align: left; border: none; color: #000; page-break-after: avoid; }
+h1 { font-size: 16pt; margin: 0 0 28px; text-align: center; }
+h2 { font-size: 14pt; margin: 26px 0 12px; }
+h3 { font-size: 14pt; margin: 20px 0 10px; color: #333; }
+p { margin: 0 0 8px; }
+ul, ol { margin: 0 0 8px; }
+strong { color: #000; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 10pt; page-break-inside: avoid; }
+th, td { border: 1px solid #555; padding: 4px 6px; vertical-align: top; text-align: left; }
+th { background: #e6e6e6; color: #000; }
+code { font-family: Consolas, monospace; font-size: 10pt; color: #333; }
+pre { border: 1px solid #999; padding: 8px; font-size: 9pt; white-space: pre-wrap; page-break-inside: avoid; color: #333; }
+img { max-width: 100%; border: 1px solid #999; margin: 8px 0; page-break-inside: avoid; }
+blockquote { border-left: 3px solid #333; margin: 8px 0; padding: 2px 10px; color: #333; }
+a { color: #333; }
 """
-
-
-# Mise en page plus dense pour la veille (3 a 4 pages exigees)
+# Veille (3 a 4 pages exigees) : memes polices et tailles, marges et interlignes reduits
 STYLE_COMPACT = STYLE + """
-@page { margin: 13mm 13mm; }
-body { font-size: 9.6pt; line-height: 1.32; }
-h1 { font-size: 15pt; } h2 { font-size: 12pt; margin-top: 10px; } h3 { font-size: 10.5pt; margin: 8px 0 3px; }
-p { margin: 4px 0; } ul { margin: 3px 0; } table { font-size: 8.4pt; }
+@page { margin: 14mm 14mm; }
+body { line-height: 1.2; }
+h1 { margin: 0 0 18px; } h2 { margin: 16px 0 8px; } h3 { margin: 12px 0 6px; }
+p { margin: 0 0 5px; } table { margin: 6px 0 8px; } th, td { padding: 2px 5px; }
 """
 
 
