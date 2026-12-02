@@ -1,0 +1,27 @@
+{
+  "_description": "Termes attendus dans chaque page scannee, releves a la main sur les images. Qualite OCR = part des termes retrouves (comparaison sans accents ni casse, espaces normalises).",
+  "proc_controle_charge_v1_p1": [
+    "PROC-CHG v1", "contrôle de charge", "BAT-A-01", "Placer le pack sur la station",
+    "0,5C", "1,5 A", "4,25 V par cellule", "50 °C", "80 mV", "écart maximal toléré"
+  ],
+  "proc_controle_charge_v1_p2": [
+    "Critères d'acceptation", "Tension de fin de charge", "4,25 V par cellule",
+    "Température maximale", "50 °C", "Écart entre cellules", "80 mV", "Tableau 1"
+  ],
+  "hist_interventions_bat_p1": [
+    "Registre des interventions", "INT-2025-031", "INT-2025-047", "INT-2025-058", "INT-2025-072",
+    "INT-2025-089", "BAT-B-02", "E04", "E05", "B03", "E07", "E08", "NTC2", "SoH 68", "tech_bat_1", "tech_bat_2"
+  ],
+  "proc_remplacement_ecran_v1_p1": [
+    "PROC-ECR v1", "remplacement du module écran", "Éteindre l'appareil", "80 °C", "3 minutes",
+    "ventouse", "nappe", "0,15 N.m"
+  ],
+  "proc_remplacement_ecran_v1_p2": [
+    "Contrôle final", "Température de chauffe", "80 °C", "Durée de chauffe", "3 min",
+    "Couple de serrage", "0,15 N.m", "banc d'affichage"
+  ],
+  "hist_interventions_ecr_a01_p1": [
+    "Registre des interventions", "ECR-A-01", "INT-2025-012", "INT-2025-039", "INT-2025-066",
+    "INT-2025-091", "E-01", "E-02", "E-07", "E-06", "Nappe FPC", "PROC-ECR v2", "tech_ecr_1", "tech_ecr_2"
+  ]
+}

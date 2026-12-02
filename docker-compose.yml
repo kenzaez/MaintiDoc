@@ -1,0 +1,34 @@
+# Services de MaintiDoc : Qdrant (vecteurs) et PostgreSQL (metadonnees).
+# Les mots de passe viennent du fichier .env (copier .env.example en .env), jamais du depot.
+#
+# Fichiers (images des figures, pages, tableaux, photos) : MinIO etait prevu, mais ses images
+# Docker ne sont plus distribuees publiquement (pull refuse sur Docker Hub et quay.io, 11/2026).
+# Les fichiers sont donc stockes dans data/objets/ et servis uniquement par l'API, qui controle
+# l'acces (voir src/stockage/objets.py, remplacable par un stockage S3 sans toucher au reste).
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.2
+    container_name: maintidoc-qdrant
+    ports:
+      - "6333:6333"   # API REST (tableau de bord : http://localhost:6333/dashboard)
+      - "6334:6334"   # API gRPC
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17.6
+    container_name: maintidoc-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-maintidoc}
+      POSTGRES_USER: ${POSTGRES_USER:-maintidoc}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?definir POSTGRES_PASSWORD dans .env}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  qdrant_data:
+  postgres_data:

@@ -1,0 +1,5 @@
+composant,option,qualite,temps,memoire,licence,decision,conditions
+OCR,easyocr,32/64 termes attendus retrouves,390.5 s pour 6 pages,1.14 Go,Apache-2.0,Ecarte,"6 pages scannees du corpus, 200 dpi, CPU"
+OCR,doctr,57/64 termes attendus retrouves,67.8 s pour 6 pages,0.67 Go,Apache-2.0,Retenu,"6 pages scannees du corpus, 200 dpi, CPU"
+Encodeur texte-image,clip-multilingue (sentence-transformers/clip-ViT-B-32),"14/15 requetes avec une image attendue dans le top 3 (question FR 9/10, photo 5/5)",5.2 s (14 images + 15 requetes),0.99 Go,Apache-2.0,Retenu,"14 images du corpus (6 figures, 8 photos), 10 questions FR, 5 photos, CPU"
+Encodeur texte-image,siglip2 (google/siglip2-base-patch16-224),"14/15 requetes avec une image attendue dans le top 3 (question FR 9/10, photo 5/5)",25.8 s (14 images + 15 requetes),1.37 Go,Apache-2.0,Ecarte,"14 images du corpus (6 figures, 8 photos), 10 questions FR, 5 photos, CPU"

@@ -1,0 +1,100 @@
+[
+  {
+    "element_id": "manuel_bat_a01_p3_texte_1",
+    "document_id": "manuel_bat_a01",
+    "version": "v1.3 (2025-04)",
+    "page": 3,
+    "type_element": "texte",
+    "contenu": "Manuel d'utilisation et de maintenance du pack BAT-A-01 — 3. Voyants de la station de charge\nLorsque le pack est placé sur la station de charge, l'état est indiqué par le voyant de face avant (figure 3.1). Le tableau 3.1 donne la signification de chaque état. Un voyant orange n'indique jamais une charge normale : il signale soit une attente, soit un défaut à confirmer avec le code BMS.",
+    "titre_section": "3. Voyants de la station de charge",
+    "legende": null,
+    "image_path": null,
+    "bbox": null,
+    "equipement_id": [
+      "BAT-A-01"
+    ],
+    "famille": "batteries",
+    "groupes_acces": [
+      "techniciens_batteries",
+      "responsables"
+    ],
+    "langue": "fr",
+    "ocr": false
+  },
+  {
+    "element_id": "manuel_bat_a01_p3_figure_1",
+    "document_id": "manuel_bat_a01",
+    "version": "v1.3 (2025-04)",
+    "page": 3,
+    "type_element": "figure",
+    "contenu": "Figure 3.1 : face avant de la station de charge\nStation de charge - emplacement 1 ; VERT ORANGE ROUGE ; Afficheur code BMS : [ E-- ]",
+    "titre_section": "3. Voyants de la station de charge",
+    "legende": "Figure 3.1 : face avant de la station de charge",
+    "image_path": "figures/manuel_bat_a01_p3_figure_1.png",
+    "bbox": [
+      111.0,
+      174.0,
+      431.0,
+      304.0
+    ],
+    "equipement_id": [
+      "BAT-A-01"
+    ],
+    "famille": "batteries",
+    "groupes_acces": [
+      "techniciens_batteries",
+      "responsables"
+    ],
+    "langue": "fr",
+    "ocr": false
+  },
+  {
+    "element_id": "manuel_bat_a01_p3_tableau_1",
+    "document_id": "manuel_bat_a01",
+    "version": "v1.3 (2025-04)",
+    "page": 3,
+    "type_element": "tableau",
+    "contenu": "Tableau 3.1 : états du voyant\n|Voyant|État|Signification|\n|---|---|---|\n|Vert clignotant|En charge|Charge en cours, aucun défaut|\n|Vert fixe|Terminé|Charge terminée|\n|Orange fixe|Attente|Pack hors plage de température (0 à 45 °C)|\n|Orange clignotant|Défaut à confirmer|Déséquilibre des cellules, voir code E04|\n|Rouge fixe|Défaut|Lire le code BMS (tableau des codes BAT-A-01)|",
+    "titre_section": "3. Voyants de la station de charge",
+    "legende": "Tableau 3.1 : états du voyant",
+    "image_path": "tableaux/manuel_bat_a01_p3_tableau_1.png",
+    "bbox": [
+      51.0,
+      352.0,
+      544.3,
+      487.0
+    ],
+    "equipement_id": [
+      "BAT-A-01"
+    ],
+    "famille": "batteries",
+    "groupes_acces": [
+      "techniciens_batteries",
+      "responsables"
+    ],
+    "langue": "fr",
+    "ocr": false
+  },
+  {
+    "element_id": "manuel_bat_a01_p3_page",
+    "document_id": "manuel_bat_a01",
+    "version": "v1.3 (2025-04)",
+    "page": 3,
+    "type_element": "page",
+    "contenu": "3. Voyants de la station de charge\nLorsque le pack est placé sur la station de charge, l'état est indiqué par le voyant de face avant\n(figure 3.1). Le tableau 3.1 donne la signification de chaque état. Un voyant orange n'indique\njamais une charge normale : il signale soit une attente, soit un défaut à confirmer avec le code\nBMS.\nStation de charge - emplacement 1\nVERT\nORANGE\nROUGE\nAfficheur code BMS : [ E-- ]\nFigure 3.1 : face avant de la station de charge\nVoyant\nÉtat\nSignification\nVert clignotant\nEn charge\nCharge en cours, aucun défaut\nVert fixe\nTerminé\nCharge terminée\nOrange fixe\nAttente\nPack hors plage de température (0\nà 45 °C)\nOrange clignotant\nDéfaut à confirmer\nDéséquilibre des cellules, voir code\nE04\nRouge fixe\nDéfaut\nLire le code BMS (tableau des\ncodes BAT-A-01)\nTableau 3.1 : états du voyant",
+    "titre_section": "3. Voyants de la station de charge",
+    "legende": null,
+    "image_path": "pages/manuel_bat_a01_p3_page.png",
+    "bbox": null,
+    "equipement_id": [
+      "BAT-A-01"
+    ],
+    "famille": "batteries",
+    "groupes_acces": [
+      "techniciens_batteries",
+      "responsables"
+    ],
+    "langue": "fr",
+    "ocr": false
+  }
+]

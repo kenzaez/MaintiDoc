@@ -11,3 +11,12 @@ venv/
 models/
 *.safetensors
 mlruns/
+
+# Sorties generees par scripts/ingest.py
+data/elements.jsonl
+data/objets/
+.pytest_cache/
+data/*.log
+rendu/
+!.env.example
+.vscode/

@@ -1,0 +1,35 @@
+# Versions figees, testees sous Windows 11, Python 3.13, CPU (sans GPU).
+
+# Extraction et OCR
+pymupdf==1.27.2.2
+python-doctr==1.2.0          # OCR retenu (benchmark : eval/benchmark_outils.csv)
+easyocr==1.7.2               # OCR compare dans le benchmark
+numpy==2.4.4
+pillow==12.2.0
+
+# Modeles (BGE-M3, encodeur texte-image)
+torch==2.15.0
+transformers==5.12.1
+sentence-transformers==6.3.0
+
+# Stockage
+qdrant-client==1.20.0
+psycopg[binary]==3.3.9
+
+# Schema et configuration
+pydantic==2.13.2
+PyYAML==6.0.3
+
+# API et interface
+fastapi==0.141.1
+uvicorn==0.54.0
+python-multipart==0.0.27
+httpx==0.28.1                # client de test FastAPI
+requests==2.33.1
+streamlit==1.57.0
+
+# Tests, benchmarks, rendu
+pytest==9.1.1
+psutil==7.2.2
+markdown==3.11.4
+playwright==1.65.3           # captures d'ecran (utilise Microsoft Edge installe)

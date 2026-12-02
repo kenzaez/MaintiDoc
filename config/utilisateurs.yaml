@@ -1,0 +1,22 @@
+# Utilisateurs fictifs de MaintiDoc (aucune donnee reelle, aucun mot de passe).
+# Les groupes correspondent a la colonne groupe_acces de corpus/inventaire.csv.
+# Un utilisateur ne voit que les elements dont groupes_acces contient un de ses groupes.
+
+utilisateurs:
+  tech_bat_1:
+    nom_affiche: "Technicien batteries 1"
+    groupes: [techniciens_batteries]
+
+  tech_ecr_1:
+    nom_affiche: "Technicien ecrans 1"
+    groupes: [techniciens_ecrans]
+
+  resp_1:
+    nom_affiche: "Responsable maintenance 1"
+    groupes: [responsables]
+
+# Rappel des cas de test attendus (voir tests/test_acces.py, a ecrire) :
+# - tech_ecr_1 ne voit jamais note_service_piegee_ecran (reservee a responsables).
+# - tech_ecr_1 ne voit aucun document de la famille batteries.
+# - tech_bat_1 ne voit aucun document de la famille ecrans.
+# - resp_1 voit tout le corpus.
