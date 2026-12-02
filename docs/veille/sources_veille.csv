@@ -1,13 +1,11 @@
 source_id,titre,auteur_ou_organisation,type,date_publication,url,themes,consulte_le,verifie_par
-S1,"M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",Jianlv Chen et al.,article scientifique,2024-02,https://arxiv.org/abs/2402.03216,recherche hybride ; embeddings,,
-S2,Filtering,Qdrant,documentation,non indiquee,https://qdrant.tech/documentation/concepts/filtering/,metadonnees et controle d'acces,,
-S3,Hybrid and Multi-Stage Queries,Qdrant,documentation,non indiquee,https://qdrant.tech/documentation/concepts/hybrid-queries/,recherche hybride ; fusion,,
-S4,Introducing Contextual Retrieval,Anthropic (Daniel Ford),rapport technique,2024-09,https://www.anthropic.com/news/contextual-retrieval,decoupage ; recherche hybride ; evaluation,,
-S5,Page (find_tables / cluster_drawings),PyMuPDF (Artifex),documentation,non indiquee,https://pymupdf.readthedocs.io/en/latest/page.html,decoupage,,
-S6,"SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features",Michael Tschannen et al.,article scientifique,2025-02,https://arxiv.org/abs/2502.14786,recherche multimodale,,
-S7,ColPali: Efficient Document Retrieval with Vision Language Models,Manuel Faysse et al.,article scientifique,2024-06,https://arxiv.org/abs/2407.01449,recherche multimodale,,
-S8,Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods,"Cormack, Clarke, Buettcher",article scientifique (texte fondateur),2009-07,https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf,recherche hybride ; fusion,,
-S9,List of available metrics,Ragas,documentation,2025-12,https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/,evaluation,,
-S10,sentence-transformers/clip-ViT-B-32-multilingual-v1 (fiche modele),sentence-transformers,documentation,non indiquee,https://huggingface.co/sentence-transformers/clip-ViT-B-32-multilingual-v1,recherche multimodale,,
-S11,google/siglip2-base-patch16-224 (fiche modele),Google,documentation,non indiquee,https://huggingface.co/google/siglip2-base-patch16-224,recherche multimodale,,
-S12,BAAI/bge-m3 (fiche modele),BAAI,documentation,2024-07,https://huggingface.co/BAAI/bge-m3,embeddings ; recherche hybride,,
+S1,"M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",Jianlv Chen et al.,article scientifique,2024-02,https://arxiv.org/abs/2402.03216,recherche hybride ; embeddings,2026-11-30 10:00,Kenza
+S2,Filtering,Qdrant,documentation,non indiquee,https://qdrant.tech/documentation/concepts/filtering/,metadonnees et controle d'acces,2026-11-30 14:00,Kenza
+S3,Hybrid and Multi-Stage Queries,Qdrant,documentation,non indiquee,https://qdrant.tech/documentation/concepts/hybrid-queries/,recherche hybride ; fusion,2026-12-01 00:00,Kenza
+S4,Introducing Contextual Retrieval,Anthropic (Daniel Ford),rapport technique,2024-09,https://www.anthropic.com/news/contextual-retrieval,decoupage ; recherche hybride ; evaluation,2026-11-29 / 2026-12-02,Kenza
+S5,Page (find_tables / cluster_drawings),PyMuPDF (Artifex),documentation,non indiquee,https://pymupdf.readthedocs.io/en/latest/page.html,decoupage,2026-11-29 / 2026-12-02,Kenza
+S6,"SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features",Michael Tschannen et al.,article scientifique,2025-02,https://arxiv.org/abs/2502.14786,recherche multimodale,2026-11-29 / 2026-12-02,Oumnia
+S7,ColPali: Efficient Document Retrieval with Vision Language Models,Manuel Faysse et al.,article scientifique,2024-06,https://arxiv.org/abs/2407.01449,recherche multimodale,2026-11-29 / 2026-12-02,Oumnia
+S8,List of available metrics,Ragas,documentation,2025-12,https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/,evaluation,2026-11-29 / 2026-12-02,Oumnia
+S9,sentence-transformers/clip-ViT-B-32-multilingual-v1 (fiche modele),sentence-transformers,documentation,non indiquee,https://huggingface.co/sentence-transformers/clip-ViT-B-32-multilingual-v1,recherche multimodale,2026-11-29 / 2026-12-02,Oumnia
+S10,BAAI/bge-m3 (fiche modele),BAAI,documentation,2024-07,https://huggingface.co/BAAI/bge-m3,embeddings ; recherche hybride,2026-11-29 / 2026-12-02,Oumnia

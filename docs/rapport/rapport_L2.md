@@ -39,7 +39,7 @@ Page Streamlit ──► API uniquement ; ouverture d'une image ──► API (d
 
 ## 2. Résumé de la veille
 
-La veille (document séparé `L2_MaintiDoc_ELFATIMI-EZZAHED_Veille.pdf`, 12 sources dont 7 primaires) porte sur cinq thèmes : découpage, recherche hybride et fusion, recherche multimodale, métadonnées et contrôle d'accès, évaluation. Décisions principales, toutes visibles dans le code :
+La veille (document séparé `L2_MaintiDoc_ELFATIMI-EZZAHED_Veille.pdf`, 10 sources dont 6 primaires) porte sur cinq thèmes : découpage, recherche hybride et fusion, recherche multimodale, métadonnées et contrôle d'accès, évaluation. Décisions principales, toutes visibles dans le code :
 
 - **Appliquées** : découpage selon la structure (sections numérotées) ; tableaux entiers en Markdown ; contexte (titre du document et de la section) ajouté à chaque passage, version simple de la *contextual retrieval* d'Anthropic ; filtre de groupe dans la requête Qdrant avec index de payload ; fusion RRF ; encodeur texte-image choisi par benchmark ; légendes des figures indexées aussi en texte ; Recall@5 et MRR@10.
 - **Reportées** : recherche hybride avec vecteurs creux de BGE-M3 (codes E07 / E-07) et reranking (semaine 5) ; métriques de réponses (semaines 3 et 5).
