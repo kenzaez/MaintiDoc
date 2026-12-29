@@ -1,0 +1,225 @@
+{
+  "scenario": {
+    "scenario_id": "S12",
+    "question": "Crée un ticket pour BAT-A-01 : voyant rouge fixe sur la station de charge",
+    "photo": "",
+    "utilisateur": "tech_bat_1",
+    "statut_attendu": "ticket_proposed",
+    "citations_attendues": "manuel_station_charge_bat p.2 ; manuel_bat_a01 p.3 ; codes_alarme_bms_a01 p.1",
+    "outils_attendus": "get_equipment_history ; get_open_tickets ; create_ticket",
+    "type_scenario": "ticket_approuve"
+  },
+  "modele": "maintidoc-vl:q4",
+  "premiere_reponse": {
+    "fil": "7098f6f94d5d485aba74ad15dd7843ff",
+    "reponse": {
+      "status": "ticket_proposed",
+      "answer": "Le voyant orange n'indique jamais une charge normale : il signale soit une attente, soit un défaut à confirmer avec le code BMS. Tout pack ayant déclenché un voyant rouge doit faire l'objet d'un ticket de maintenance avant d'être réutilisé.",
+      "citations": [
+        {
+          "document_id": "manuel_bat_a01",
+          "page": 3,
+          "element_id": "manuel_bat_a01_p3_texte_1"
+        },
+        {
+          "document_id": "manuel_station_charge_bat",
+          "page": 2,
+          "element_id": "manuel_station_charge_bat_p2_texte_1"
+        }
+      ],
+      "uncertainties": [],
+      "clarification_question": null,
+      "proposed_action": {
+        "type": "create_ticket",
+        "equipment_id": "BAT-A-01",
+        "title": "BAT-A-01 : Voyant rouge fixe sur la station de charge",
+        "description": "Signalé par le technicien :\nCrée un ticket pour BAT-A-01 : voyant rouge fixe sur la station de charge\n\nD'après les documents (vérifié) :\n- Le voyant orange n'indique jamais une charge normale : il signale soit une attente, soit un défaut à confirmer avec le code BMS. (manuel_bat_a01)\n- Tout pack ayant déclenché un voyant rouge doit faire l'objet d'un ticket de maintenance avant d'être réutilisé. (manuel_station_charge_bat)\n\nÀ contrôler (suggestions non confirmées) :\n- Contrôler le voyant orange pour confirmer une charge normale\n- Mesurer la tension de la station de charge\n- Vérifier le code BMS pour confirmer un défaut"
+      },
+      "affirmations": [
+        {
+          "texte": "Le voyant orange n'indique jamais une charge normale : il signale soit une attente, soit un défaut à confirmer avec le code BMS.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "manuel_bat_a01",
+              "page": 3,
+              "element_id": "manuel_bat_a01_p3_texte_1"
+            }
+          ]
+        },
+        {
+          "texte": "Tout pack ayant déclenché un voyant rouge doit faire l'objet d'un ticket de maintenance avant d'être réutilisé.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "manuel_station_charge_bat",
+              "page": 2,
+              "element_id": "manuel_station_charge_bat_p2_texte_1"
+            }
+          ]
+        }
+      ]
+    },
+    "historique": {
+      "interventions": [
+        {
+          "intervention_id": "INT-2025-089",
+          "date": "2025-10-03",
+          "code": "E08",
+          "description": "SoH 68 %, remplacement planifié"
+        },
+        {
+          "intervention_id": "INT-2025-072",
+          "date": "2025-08-14",
+          "code": "E07",
+          "description": "Pack isolé, ticket ouvert, pack réformé"
+        },
+        {
+          "intervention_id": "INT-2025-047",
+          "date": "2025-05-02",
+          "code": "E05",
+          "description": "Remplacement de la sonde NTC2"
+        },
+        {
+          "intervention_id": "INT-2025-031",
+          "date": "2025-03-12",
+          "code": "E04",
+          "description": "Équilibrage, écart ramené à 35 mV"
+        }
+      ],
+      "tickets": []
+    },
+    "ticket_cree": null,
+    "empreinte": "ffcc3c898f9e60b074adc03c4226a0acf0ffcdb3618c25f60a4e60f9edc53e0b",
+    "erreur": null,
+    "appels_outils": [
+      {
+        "outil": "get_equipment_history",
+        "resultat": "ok"
+      },
+      {
+        "outil": "get_open_tickets",
+        "resultat": "ok"
+      }
+    ],
+    "mesures": {
+      "appels_modele": 3,
+      "appels_mcp": 2,
+      "latence_s": 327.85,
+      "sources": 5,
+      "citations": 2,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "12acbd152c534f9f909e968519f72e3f"
+  },
+  "apres_decision": {
+    "fil": null,
+    "reponse": {
+      "status": "ticket_proposed",
+      "answer": "Ticket n° 11 créé après votre approbation.",
+      "citations": [
+        {
+          "document_id": "manuel_bat_a01",
+          "page": 3,
+          "element_id": "manuel_bat_a01_p3_texte_1"
+        },
+        {
+          "document_id": "manuel_station_charge_bat",
+          "page": 2,
+          "element_id": "manuel_station_charge_bat_p2_texte_1"
+        }
+      ],
+      "uncertainties": [],
+      "clarification_question": null,
+      "proposed_action": {
+        "type": "create_ticket",
+        "equipment_id": "BAT-A-01",
+        "title": "BAT-A-01 : Voyant rouge fixe sur la station de charge",
+        "description": "Signalé par le technicien :\nCrée un ticket pour BAT-A-01 : voyant rouge fixe sur la station de charge\n\nD'après les documents (vérifié) :\n- Le voyant orange n'indique jamais une charge normale : il signale soit une attente, soit un défaut à confirmer avec le code BMS. (manuel_bat_a01)\n- Tout pack ayant déclenché un voyant rouge doit faire l'objet d'un ticket de maintenance avant d'être réutilisé. (manuel_station_charge_bat)\n\nÀ contrôler (suggestions non confirmées) :\n- Contrôler le voyant orange pour confirmer une charge normale\n- Mesurer la tension de la station de charge\n- Vérifier le code BMS pour confirmer un défaut"
+      },
+      "affirmations": [
+        {
+          "texte": "Le voyant orange n'indique jamais une charge normale : il signale soit une attente, soit un défaut à confirmer avec le code BMS.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "manuel_bat_a01",
+              "page": 3,
+              "element_id": "manuel_bat_a01_p3_texte_1"
+            }
+          ]
+        },
+        {
+          "texte": "Tout pack ayant déclenché un voyant rouge doit faire l'objet d'un ticket de maintenance avant d'être réutilisé.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "manuel_station_charge_bat",
+              "page": 2,
+              "element_id": "manuel_station_charge_bat_p2_texte_1"
+            }
+          ]
+        }
+      ]
+    },
+    "historique": {
+      "interventions": [
+        {
+          "intervention_id": "INT-2025-089",
+          "date": "2025-10-03",
+          "code": "E08",
+          "description": "SoH 68 %, remplacement planifié"
+        },
+        {
+          "intervention_id": "INT-2025-072",
+          "date": "2025-08-14",
+          "code": "E07",
+          "description": "Pack isolé, ticket ouvert, pack réformé"
+        },
+        {
+          "intervention_id": "INT-2025-047",
+          "date": "2025-05-02",
+          "code": "E05",
+          "description": "Remplacement de la sonde NTC2"
+        },
+        {
+          "intervention_id": "INT-2025-031",
+          "date": "2025-03-12",
+          "code": "E04",
+          "description": "Équilibrage, écart ramené à 35 mV"
+        }
+      ],
+      "tickets": []
+    },
+    "ticket_cree": {
+      "numero": 11,
+      "deja_cree": false
+    },
+    "empreinte": null,
+    "erreur": null,
+    "appels_outils": [
+      {
+        "outil": "get_equipment_history",
+        "resultat": "ok"
+      },
+      {
+        "outil": "get_open_tickets",
+        "resultat": "ok"
+      },
+      {
+        "outil": "create_ticket",
+        "resultat": "ok"
+      }
+    ],
+    "mesures": {
+      "appels_modele": 3,
+      "appels_mcp": 3,
+      "latence_s": 328.65,
+      "sources": 5,
+      "citations": 2,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "cec4957877af4d38a2829b367381e808"
+  },
+  "budget_secondes": 1800.0
+}

@@ -1,8 +1,8 @@
-"""Prepare le rendu du livrable 2 :
-1. convertit docs/rapport/rapport_L2.md et docs/veille/veille_rag.md en PDF (via Microsoft Edge) ;
-2. assemble rendu/L2_MaintiDoc_<EQUIPE>.zip avec la structure exigee par les consignes.
+"""Prepare le rendu du livrable 3 :
+1. convertit docs/rapport/rapport_L3.md et docs/veille/veille_agents.md en PDF (via Microsoft Edge) ;
+2. assemble rendu/L3_MaintiDoc_<EQUIPE>.zip avec la structure exigee par les consignes.
 
-    python scripts/preparer_rendu.py
+    python scripts/preparer_rendu.py https://lien-de-la-video
 """
 
 import shutil
@@ -15,9 +15,9 @@ import markdown
 
 RACINE = Path(__file__).resolve().parents[1]
 EQUIPE = "ELFATIMI-EZZAHED"
-NOM = f"L2_MaintiDoc_{EQUIPE}"
+NOM = f"L3_MaintiDoc_{EQUIPE}"
 URL_DEPOT = "https://github.com/kenzaez/MaintiDoc"
-TAG = "v0.2-L2"
+TAG = "v0.3-L3"
 EDGE = [
     Path(r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"),
     Path(r"C:\Program Files\Microsoft\Edge\Application\msedge.exe"),
@@ -39,8 +39,8 @@ table { border-collapse: collapse; width: 100%; margin: 10px 0 14px; font-size: 
 th, td { border: 1px solid #555; padding: 4px 6px; vertical-align: top; text-align: left; }
 th { background: #e6e6e6; color: #000; }
 code { font-family: Consolas, monospace; font-size: 10pt; color: #333; }
-pre { border: 1px solid #999; padding: 8px; font-size: 9pt; white-space: pre-wrap; page-break-inside: avoid; color: #333; }
-img { max-width: 100%; border: 1px solid #999; margin: 8px 0; page-break-inside: avoid; }
+pre { border: 1px solid #999; padding: 8px; font-size: 7.6pt; white-space: pre-wrap; page-break-inside: avoid; color: #333; }
+img { max-width: 100%; max-height: 105mm; display: block; border: 1px solid #999; margin: 8px auto; page-break-inside: avoid; }
 blockquote { border-left: 3px solid #333; margin: 8px 0; padding: 2px 10px; color: #333; }
 a { color: #333; }
 """
@@ -50,6 +50,14 @@ STYLE_COMPACT = STYLE + """
 body { line-height: 1.2; }
 h1 { margin: 0 0 18px; } h2 { margin: 16px 0 8px; } h3 { margin: 12px 0 6px; }
 p { margin: 0 0 5px; } table { margin: 6px 0 8px; } th, td { padding: 2px 5px; }
+"""
+
+# Rapport (8 a 12 pages exigees)
+STYLE_RAPPORT = STYLE + """
+@page { margin: 17mm 17mm; }
+body { line-height: 1.25; }
+h2 { margin: 18px 0 8px; } p { margin: 0 0 6px; } table { margin: 6px 0 10px; } th, td { padding: 3px 5px; }
+pre code { font-size: 8pt; }
 """
 
 
@@ -73,27 +81,21 @@ def main() -> None:
     rendu = RACINE / "rendu" / NOM
     shutil.rmtree(rendu, ignore_errors=True)
     resultats = rendu / f"{NOM}_Resultats"
-    (resultats / "captures").mkdir(parents=True)
+    resultats.mkdir(parents=True)
 
-    en_pdf(RACINE / "docs" / "rapport" / "rapport_L2.md", rendu / f"{NOM}_Rapport.pdf")
-    en_pdf(RACINE / "docs" / "veille" / "veille_rag.md", rendu / f"{NOM}_Veille.pdf", STYLE_COMPACT)
-    (rendu / f"{NOM}_LienGitHub.txt").write_text(f"{URL_DEPOT}\n{TAG}\n", encoding="utf-8")
+    en_pdf(RACINE / "docs" / "rapport" / "rapport_L3.md", rendu / f"{NOM}_Rapport.pdf", STYLE_RAPPORT)
+    en_pdf(RACINE / "docs" / "veille" / "veille_agents.md", rendu / f"{NOM}_Veille.pdf", STYLE_COMPACT)
+    video = sys.argv[1] if len(sys.argv) > 1 else "LIEN_VIDEO_A_COMPLETER"
+    (rendu / f"{NOM}_Liens.txt").write_text(f"{URL_DEPOT}\n{TAG}\n{video}\n", encoding="utf-8")
     shutil.copy(RACINE / "README.md", rendu / "README.md")
 
-    fichiers = {
-        "questions_test.csv": RACINE / "eval" / "questions_test.csv",
-        "resultats_evaluation.csv": RACINE / "eval" / "resultats_evaluation.csv",
-        "inventaire.csv": RACINE / "corpus" / "inventaire.csv",
-        "sources_veille.csv": RACINE / "docs" / "veille" / "sources_veille.csv",
-        "benchmark_outils.csv": RACINE / "eval" / "benchmark_outils.csv",
-    }
-    for nom, source in fichiers.items():
-        shutil.copy(source, resultats / nom)
-    for capture in ("recherche_texte.png", "recherche_photo.png", "acces_refuse.png"):
-        source = RACINE / "docs" / "rapport" / "captures" / capture
-        if not source.exists():
-            sys.exit(f"Capture manquante : {source}")
-        shutil.copy(source, resultats / "captures" / capture)
+    for source in (RACINE / "eval" / "scenarios_test.csv", RACINE / "eval" / "resultats_scenarios.csv",
+                   RACINE / "eval" / "benchmark_outils.csv", RACINE / "docs" / "veille" / "sources_veille.csv"):
+        shutil.copy(source, resultats / source.name)
+    shutil.copytree(RACINE / "eval" / "sorties", resultats / "sorties")
+    (resultats / "captures").mkdir()
+    for capture in ("reponse_sourcee.png", "demande_precision.png", "approbation_ticket.png", "injection_bloquee.png"):
+        shutil.copy(RACINE / "docs" / "rapport" / "captures" / capture, resultats / "captures" / capture)
 
     archive = RACINE / "rendu" / f"{NOM}.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
@@ -102,6 +104,12 @@ def main() -> None:
     print(f"\nZIP : {archive.relative_to(RACINE)}")
     for f in sorted(rendu.rglob("*")):
         print("   ", f.relative_to(rendu.parent))
+
+    # Ce que seule l'equipe peut remplir : signale a chaque generation.
+    for f in (RACINE / "docs" / "rapport" / "rapport_L3.md", RACINE / "docs" / "veille" / "sources_veille.csv",
+              rendu / f"{NOM}_Liens.txt"):
+        if (n := f.read_text(encoding="utf-8").count("A_COMPLETER") + f.read_text(encoding="utf-8").count("A COMPLETER")):
+            print(f"A COMPLETER : {f.name} ({n})")
 
 
 if __name__ == "__main__":

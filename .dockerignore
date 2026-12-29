@@ -1,0 +1,9 @@
+# Aucun secret ni donnee locale dans l'image
+.env
+.env.*
+.git
+data
+mlruns
+rendu
+**/__pycache__
+.pytest_cache

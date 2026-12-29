@@ -1,0 +1,5 @@
+# Limites par demande, appliquees par le code (src/generation/modele.py, classe Budget).
+# Le temps d'attente de l'approbation humaine n'est pas compte.
+appels_modele_max: 6
+appels_mcp_max: 3
+secondes_max: 60

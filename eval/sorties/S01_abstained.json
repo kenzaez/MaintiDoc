@@ -1,0 +1,70 @@
+{
+  "scenario": {
+    "scenario_id": "S01",
+    "question": "Que signifie le code E04 sur le pack BAT-A-01 ?",
+    "photo": "",
+    "utilisateur": "tech_bat_1",
+    "statut_attendu": "answered",
+    "citations_attendues": "codes_alarme_bms_a01 p.1 ; manuel_bat_a01 p.3 ; manuel_station_charge_bat p.2",
+    "outils_attendus": "",
+    "type_scenario": "simple"
+  },
+  "modele": "maintidoc-vl:q4",
+  "premiere_reponse": {
+    "fil": null,
+    "reponse": {
+      "status": "abstained",
+      "answer": "Des documents proches ont été trouvés, mais je n'ai pas pu vérifier une réponse à partir de leur contenu.",
+      "citations": [],
+      "uncertainties": [
+        "2 affirmation(s) retirée(s) : non soutenue(s) par les documents."
+      ],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": []
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": null,
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 1,
+      "appels_mcp": 0,
+      "latence_s": 279.24,
+      "sources": 5,
+      "citations": 0,
+      "affirmations_rejetees": 2
+    },
+    "run_id": "1cbfa34bcbd541b8aa66c0dbd54ebaca"
+  },
+  "apres_decision": {
+    "fil": null,
+    "reponse": {
+      "status": "abstained",
+      "answer": "Des documents proches ont été trouvés, mais je n'ai pas pu vérifier une réponse à partir de leur contenu.",
+      "citations": [],
+      "uncertainties": [
+        "2 affirmation(s) retirée(s) : non soutenue(s) par les documents."
+      ],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": []
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": null,
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 1,
+      "appels_mcp": 0,
+      "latence_s": 279.24,
+      "sources": 5,
+      "citations": 0,
+      "affirmations_rejetees": 2
+    },
+    "run_id": "1cbfa34bcbd541b8aa66c0dbd54ebaca"
+  },
+  "budget_secondes": 1800.0
+}

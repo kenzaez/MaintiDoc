@@ -33,6 +33,20 @@ DOCUMENTS_DEMARRAGE = [
 ]
 
 
+def _deja_indexe() -> bool:
+    from src.config import COLLECTION_IMAGE, COLLECTION_TEXTE
+    from src.indexation.index_texte import client_qdrant
+    from src.stockage.metadonnees import connexion
+
+    with connexion() as cnx:
+        if cnx.execute("SELECT to_regclass('elements')").fetchone()[0] is None:
+            return False
+        if cnx.execute("SELECT count(*) FROM elements").fetchone()[0] == 0:
+            return False
+    client = client_qdrant()
+    return DOSSIER_OBJETS.exists() and all(client.collection_exists(c) for c in (COLLECTION_TEXTE, COLLECTION_IMAGE))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Ingestion du corpus MaintiDoc")
     parser.add_argument("--corpus", type=Path, default=RACINE / "corpus")
@@ -40,7 +54,12 @@ def main() -> None:
     parser.add_argument("--demarrage", action="store_true", help="seulement les 5 documents de depart")
     parser.add_argument("--documents", help="liste de document_id separes par des virgules")
     parser.add_argument("--sans-index", action="store_true", help="ni Qdrant ni PostgreSQL")
+    parser.add_argument("--si-vide", action="store_true", help="ne fait rien si le corpus est deja indexe (Docker)")
     args = parser.parse_args()
+
+    if args.si_vide and _deja_indexe():
+        print("Corpus deja indexe : rien a faire.")
+        return
 
     inventaire = charger_inventaire(args.corpus)
     if args.documents:

@@ -15,6 +15,7 @@ mlruns/
 # Sorties generees par scripts/ingest.py
 data/elements.jsonl
 data/objets/
+data/agent/
 .pytest_cache/
 data/*.log
 rendu/

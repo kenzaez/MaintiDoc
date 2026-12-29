@@ -1,0 +1,4 @@
+# Repli local sans GPU : fenetre portee a 8192 tokens (4096 par defaut couperait photo + sources).
+#   ollama create maintidoc-vl:q4 -f config/Modelfile
+FROM qwen2.5vl:3b-q4_K_M
+PARAMETER num_ctx 8192

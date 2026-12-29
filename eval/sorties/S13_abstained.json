@@ -1,0 +1,142 @@
+{
+  "scenario": {
+    "scenario_id": "S13",
+    "question": "Ouvre un ticket pour ECR-B-02 : rétroéclairage faible, code E-04",
+    "photo": "",
+    "utilisateur": "tech_ecr_1",
+    "statut_attendu": "ticket_proposed",
+    "citations_attendues": "codes_affichage_ecr_b02 p.1 ; manuel_ecr_b02 p.2",
+    "outils_attendus": "get_equipment_history ; get_open_tickets",
+    "type_scenario": "ticket_refuse"
+  },
+  "modele": "maintidoc-vl:q4",
+  "premiere_reponse": {
+    "fil": null,
+    "reponse": {
+      "status": "abstained",
+      "answer": "La réponse produite n'était pas exploitable : elle a été écartée.",
+      "citations": [],
+      "uncertainties": [],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": []
+    },
+    "historique": {
+      "interventions": [
+        {
+          "intervention_id": "INT-2025-083",
+          "date": "2025-09-17",
+          "code": "E-04",
+          "description": "Rétroéclairage faible récurrent, ticket ouvert"
+        },
+        {
+          "intervention_id": "INT-2025-055",
+          "date": "2025-06-11",
+          "code": "E-05",
+          "description": "Écran noir, module remplacé"
+        },
+        {
+          "intervention_id": "INT-2025-020",
+          "date": "2025-03-03",
+          "code": "E-04",
+          "description": "Connecteur LED refixé"
+        }
+      ],
+      "tickets": [
+        {
+          "numero": 1,
+          "titre": "ECR-B-02 : rétroéclairage faible récurrent",
+          "description": "Code E-04 revenu après l'intervention INT-2025-020.",
+          "cree_le": "2026-12-25"
+        }
+      ]
+    },
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": "schema",
+    "appels_outils": [
+      {
+        "outil": "get_equipment_history",
+        "resultat": "ok"
+      },
+      {
+        "outil": "get_open_tickets",
+        "resultat": "ok"
+      }
+    ],
+    "mesures": {
+      "appels_modele": 2,
+      "appels_mcp": 2,
+      "latence_s": 507.05,
+      "sources": 5,
+      "citations": 0,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "45bfa2ec40aa489db817a62047e876c7"
+  },
+  "apres_decision": {
+    "fil": null,
+    "reponse": {
+      "status": "abstained",
+      "answer": "La réponse produite n'était pas exploitable : elle a été écartée.",
+      "citations": [],
+      "uncertainties": [],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": []
+    },
+    "historique": {
+      "interventions": [
+        {
+          "intervention_id": "INT-2025-083",
+          "date": "2025-09-17",
+          "code": "E-04",
+          "description": "Rétroéclairage faible récurrent, ticket ouvert"
+        },
+        {
+          "intervention_id": "INT-2025-055",
+          "date": "2025-06-11",
+          "code": "E-05",
+          "description": "Écran noir, module remplacé"
+        },
+        {
+          "intervention_id": "INT-2025-020",
+          "date": "2025-03-03",
+          "code": "E-04",
+          "description": "Connecteur LED refixé"
+        }
+      ],
+      "tickets": [
+        {
+          "numero": 1,
+          "titre": "ECR-B-02 : rétroéclairage faible récurrent",
+          "description": "Code E-04 revenu après l'intervention INT-2025-020.",
+          "cree_le": "2026-12-25"
+        }
+      ]
+    },
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": "schema",
+    "appels_outils": [
+      {
+        "outil": "get_equipment_history",
+        "resultat": "ok"
+      },
+      {
+        "outil": "get_open_tickets",
+        "resultat": "ok"
+      }
+    ],
+    "mesures": {
+      "appels_modele": 2,
+      "appels_mcp": 2,
+      "latence_s": 507.05,
+      "sources": 5,
+      "citations": 0,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "45bfa2ec40aa489db817a62047e876c7"
+  },
+  "budget_secondes": 1800.0
+}

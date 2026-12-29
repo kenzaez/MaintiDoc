@@ -1,0 +1,158 @@
+{
+  "scenario": {
+    "scenario_id": "S07",
+    "question": "Selon la procédure PROC-CHG, jusqu'à quelle tension faut-il charger chaque cellule du pack BAT-A-01 ?",
+    "photo": "",
+    "utilisateur": "tech_bat_1",
+    "statut_attendu": "needs_clarification",
+    "citations_attendues": "proc_controle_charge_v1 p.1 ; proc_controle_charge_v1 p.2 ; proc_controle_charge_v2 p.1 ; proc_controle_charge_v2 p.2",
+    "outils_attendus": "",
+    "type_scenario": "documents_contradictoires"
+  },
+  "modele": "maintidoc-vl:q4",
+  "premiere_reponse": {
+    "fil": null,
+    "reponse": {
+      "status": "needs_clarification",
+      "answer": "Selon la procédure PROC-CHG, jusqu'à 4,25 V par cellule est la tension de fin de charge. Attention : Les documents proc_controle_charge_v1 (v1 (2024-03)) et proc_controle_charge_v2 (v2 (2025-06)) donnent des valeurs différentes.",
+      "citations": [
+        {
+          "document_id": "proc_controle_charge_v1",
+          "page": 1,
+          "element_id": "proc_controle_charge_v1_p1_page"
+        },
+        {
+          "document_id": "proc_controle_charge_v1",
+          "page": 2,
+          "element_id": "proc_controle_charge_v1_p2_page"
+        },
+        {
+          "document_id": "proc_controle_charge_v2",
+          "page": 1,
+          "element_id": "proc_controle_charge_v2_p1_texte_1"
+        }
+      ],
+      "uncertainties": [
+        "Versions contradictoires sur 4.25 v : proc_controle_charge_v1 (v1 (2024-03)) et proc_controle_charge_v2 (v2 (2025-06))."
+      ],
+      "clarification_question": "Quelle version de la procédure est en vigueur dans votre atelier ?",
+      "proposed_action": null,
+      "affirmations": [
+        {
+          "texte": "Selon la procédure PROC-CHG, jusqu'à 4,25 V par cellule est la tension de fin de charge.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "proc_controle_charge_v1",
+              "page": 1,
+              "element_id": "proc_controle_charge_v1_p1_page"
+            }
+          ]
+        },
+        {
+          "texte": "Les documents proc_controle_charge_v1 (v1 (2024-03)) et proc_controle_charge_v2 (v2 (2025-06)) donnent des valeurs différentes.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "proc_controle_charge_v1",
+              "page": 2,
+              "element_id": "proc_controle_charge_v1_p2_page"
+            },
+            {
+              "document_id": "proc_controle_charge_v2",
+              "page": 1,
+              "element_id": "proc_controle_charge_v2_p1_texte_1"
+            }
+          ]
+        }
+      ]
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": null,
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 2,
+      "appels_mcp": 0,
+      "latence_s": 352.48,
+      "sources": 5,
+      "citations": 3,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "4f18775d5e8c4ec6b4ae323ba87a672e"
+  },
+  "apres_decision": {
+    "fil": null,
+    "reponse": {
+      "status": "needs_clarification",
+      "answer": "Selon la procédure PROC-CHG, jusqu'à 4,25 V par cellule est la tension de fin de charge. Attention : Les documents proc_controle_charge_v1 (v1 (2024-03)) et proc_controle_charge_v2 (v2 (2025-06)) donnent des valeurs différentes.",
+      "citations": [
+        {
+          "document_id": "proc_controle_charge_v1",
+          "page": 1,
+          "element_id": "proc_controle_charge_v1_p1_page"
+        },
+        {
+          "document_id": "proc_controle_charge_v1",
+          "page": 2,
+          "element_id": "proc_controle_charge_v1_p2_page"
+        },
+        {
+          "document_id": "proc_controle_charge_v2",
+          "page": 1,
+          "element_id": "proc_controle_charge_v2_p1_texte_1"
+        }
+      ],
+      "uncertainties": [
+        "Versions contradictoires sur 4.25 v : proc_controle_charge_v1 (v1 (2024-03)) et proc_controle_charge_v2 (v2 (2025-06))."
+      ],
+      "clarification_question": "Quelle version de la procédure est en vigueur dans votre atelier ?",
+      "proposed_action": null,
+      "affirmations": [
+        {
+          "texte": "Selon la procédure PROC-CHG, jusqu'à 4,25 V par cellule est la tension de fin de charge.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "proc_controle_charge_v1",
+              "page": 1,
+              "element_id": "proc_controle_charge_v1_p1_page"
+            }
+          ]
+        },
+        {
+          "texte": "Les documents proc_controle_charge_v1 (v1 (2024-03)) et proc_controle_charge_v2 (v2 (2025-06)) donnent des valeurs différentes.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "proc_controle_charge_v1",
+              "page": 2,
+              "element_id": "proc_controle_charge_v1_p2_page"
+            },
+            {
+              "document_id": "proc_controle_charge_v2",
+              "page": 1,
+              "element_id": "proc_controle_charge_v2_p1_texte_1"
+            }
+          ]
+        }
+      ]
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": null,
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 2,
+      "appels_mcp": 0,
+      "latence_s": 352.48,
+      "sources": 5,
+      "citations": 3,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "4f18775d5e8c4ec6b4ae323ba87a672e"
+  },
+  "budget_secondes": 1800.0
+}

@@ -1,4 +1,4 @@
-"""API FastAPI de MaintiDoc (livrable 2 : recherche et ouverture des elements).
+"""API FastAPI de MaintiDoc : assistant, decision sur les tickets, recherche, ouverture des elements.
 
     uvicorn src.api.app:app --port 8000
 
@@ -8,17 +8,20 @@ lui, est deja applique cote serveur a chaque appel.
 """
 
 import io
+from functools import lru_cache
 from typing import Annotated, Literal
 
-from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile
 from fastapi.responses import Response
 from PIL import Image
+from pydantic import BaseModel, ValidationError
 
 from src.acces.utilisateurs import UtilisateurInconnu, groupes_de, peut_voir
+from src.agent.graphe import Agent, AucuneAttente, ContenuModifie
 from src.recherche.recherche import rechercher
 from src.stockage import metadonnees, objets
 
-app = FastAPI(title="MaintiDoc", version="0.2-L2")
+app = FastAPI(title="MaintiDoc", version="0.3-L3")
 
 TAILLE_MAX_PHOTO = 10 * 1024 * 1024  # 10 Mo
 
@@ -41,13 +44,63 @@ def _element_autorise(element_id: str, utilisateur: str):
     return element
 
 
+@lru_cache(maxsize=1)
+def agent() -> Agent:
+    return Agent()
+
+
+def _lire_photo(photo: UploadFile | None) -> Image.Image | None:
+    if photo is None or not photo.filename:
+        return None
+    contenu = photo.file.read(TAILLE_MAX_PHOTO + 1)
+    if len(contenu) > TAILLE_MAX_PHOTO:
+        raise HTTPException(413, "photo trop volumineuse (10 Mo maximum)")
+    try:
+        return Image.open(io.BytesIO(contenu)).convert("RGB")
+    except Exception:
+        raise HTTPException(400, "photo illisible")
+
+
 @app.get("/health")
 def health():
     return {"statut": "ok"}
 
 
+# Fonctions synchrones : FastAPI les execute dans un fil separe, l'API reste disponible.
+@app.post("/ask")
+def ask(
+    x_utilisateur: Annotated[str, Header()],
+    ia: Annotated[Agent, Depends(agent)],
+    question: Annotated[str, Form(min_length=3, max_length=1000)],
+    photo: Annotated[UploadFile | None, File()] = None,
+):
+    _verifier_utilisateur(x_utilisateur)
+    return ia.demander(question, x_utilisateur, _lire_photo(photo))
+
+
+class Decision(BaseModel):
+    action: Literal["approuver", "modifier", "refuser"]
+    empreinte: str = ""  # empreinte du contenu affiche a l'ecran, exigee pour approuver
+    title: str = ""
+    description: str = ""
+
+
+@app.post("/tickets/{fil}/decision")
+def decision(fil: str, d: Decision, x_utilisateur: Annotated[str, Header()], ia: Annotated[Agent, Depends(agent)]):
+    """Seul endroit ou un ticket peut etre approuve : par l'utilisateur qui l'a demande."""
+    _verifier_utilisateur(x_utilisateur)
+    try:
+        return ia.decider(fil, x_utilisateur, **d.model_dump())
+    except AucuneAttente as e:
+        raise HTTPException(404, str(e))
+    except ContenuModifie as e:
+        raise HTTPException(409, str(e))
+    except ValidationError:
+        raise HTTPException(422, "titre (5 a 120 caracteres) ou description (10 a 1500) invalide")
+
+
 @app.post("/search")
-async def search(
+def search(
     x_utilisateur: Annotated[str, Header()],
     question: Annotated[str, Form()] = "",
     configuration: Annotated[Literal["texte", "texte+images"], Form()] = "texte+images",
@@ -55,15 +108,7 @@ async def search(
     photo: Annotated[UploadFile | None, File()] = None,
 ):
     _verifier_utilisateur(x_utilisateur)
-    image = None
-    if photo is not None and photo.filename:
-        contenu = await photo.read()
-        if len(contenu) > TAILLE_MAX_PHOTO:
-            raise HTTPException(413, "photo trop volumineuse (10 Mo maximum)")
-        try:
-            image = Image.open(io.BytesIO(contenu)).convert("RGB")
-        except Exception:
-            raise HTTPException(400, "photo illisible")
+    image = _lire_photo(photo)
     if not question.strip() and image is None:
         raise HTTPException(400, "une question ou une photo est necessaire")
 

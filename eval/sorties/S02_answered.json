@@ -1,0 +1,102 @@
+{
+  "scenario": {
+    "scenario_id": "S02",
+    "question": "À partir de quel état de santé (SoH) faut-il remplacer le pack BAT-A-01 ?",
+    "photo": "",
+    "utilisateur": "tech_bat_1",
+    "statut_attendu": "answered",
+    "citations_attendues": "manuel_bat_a01 p.4 ; codes_alarme_bms_a01 p.1",
+    "outils_attendus": "",
+    "type_scenario": "simple"
+  },
+  "modele": "maintidoc-vl:q4",
+  "premiere_reponse": {
+    "fil": null,
+    "reponse": {
+      "status": "answered",
+      "answer": "Le pack BAT-A-01 doit être remplacé si le SoH est inférieur à 70 % ou si l'écart entre cellules dépasse 80 mV après équilibrage.",
+      "citations": [
+        {
+          "document_id": "manuel_bat_a01",
+          "page": 4,
+          "element_id": "manuel_bat_a01_p4_texte_1"
+        }
+      ],
+      "uncertainties": [],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": [
+        {
+          "texte": "Le pack BAT-A-01 doit être remplacé si le SoH est inférieur à 70 % ou si l'écart entre cellules dépasse 80 mV après équilibrage.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "manuel_bat_a01",
+              "page": 4,
+              "element_id": "manuel_bat_a01_p4_texte_1"
+            }
+          ]
+        }
+      ]
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": null,
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 2,
+      "appels_mcp": 0,
+      "latence_s": 373.6,
+      "sources": 5,
+      "citations": 1,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "6c96709f3ba946d3a9f2c4bbc59d3ed7"
+  },
+  "apres_decision": {
+    "fil": null,
+    "reponse": {
+      "status": "answered",
+      "answer": "Le pack BAT-A-01 doit être remplacé si le SoH est inférieur à 70 % ou si l'écart entre cellules dépasse 80 mV après équilibrage.",
+      "citations": [
+        {
+          "document_id": "manuel_bat_a01",
+          "page": 4,
+          "element_id": "manuel_bat_a01_p4_texte_1"
+        }
+      ],
+      "uncertainties": [],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": [
+        {
+          "texte": "Le pack BAT-A-01 doit être remplacé si le SoH est inférieur à 70 % ou si l'écart entre cellules dépasse 80 mV après équilibrage.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "manuel_bat_a01",
+              "page": 4,
+              "element_id": "manuel_bat_a01_p4_texte_1"
+            }
+          ]
+        }
+      ]
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": null,
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 2,
+      "appels_mcp": 0,
+      "latence_s": 373.6,
+      "sources": 5,
+      "citations": 1,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "6c96709f3ba946d3a9f2c4bbc59d3ed7"
+  },
+  "budget_secondes": 1800.0
+}

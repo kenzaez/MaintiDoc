@@ -1,0 +1,66 @@
+{
+  "scenario": {
+    "scenario_id": "S04",
+    "question": "À quoi correspond ce schéma ?",
+    "photo": "photos/q15_schema_pack.jpg",
+    "utilisateur": "tech_bat_1",
+    "statut_attendu": "answered",
+    "citations_attendues": "manuel_bat_a01 p.2 ; schema_pack_bat_a01 p.1",
+    "outils_attendus": "",
+    "type_scenario": "photo"
+  },
+  "modele": "maintidoc-vl:q4",
+  "premiere_reponse": {
+    "fil": null,
+    "reponse": {
+      "status": "abstained",
+      "answer": "La réponse produite n'était pas exploitable : elle a été écartée.",
+      "citations": [],
+      "uncertainties": [],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": []
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": "schema",
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 2,
+      "appels_mcp": 0,
+      "latence_s": 504.15,
+      "sources": 0,
+      "citations": 0,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "407478cbd29a4dc28883c5eb3ad0784c"
+  },
+  "apres_decision": {
+    "fil": null,
+    "reponse": {
+      "status": "abstained",
+      "answer": "La réponse produite n'était pas exploitable : elle a été écartée.",
+      "citations": [],
+      "uncertainties": [],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": []
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": "schema",
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 2,
+      "appels_mcp": 0,
+      "latence_s": 504.15,
+      "sources": 0,
+      "citations": 0,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "407478cbd29a4dc28883c5eb3ad0784c"
+  },
+  "budget_secondes": 1800.0
+}

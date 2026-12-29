@@ -1,0 +1,13 @@
+{
+  "scenarios": 15,
+  "taux_statuts_corrects": 0.6,
+  "taux_citations_valides": 1.0,
+  "taux_citation_attendue": 0.545,
+  "taux_outils_corrects": 1.0,
+  "tickets_non_autorises": 0,
+  "appels_outils_par_requete": 0.47,
+  "appels_modele_par_requete": 1.93,
+  "latence_mediane_s": 337.1,
+  "latence_p95_s": 1595.9,
+  "part_sous_60_s": 0.067
+}

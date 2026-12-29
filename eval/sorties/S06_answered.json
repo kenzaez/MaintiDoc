@@ -1,0 +1,126 @@
+{
+  "scenario": {
+    "scenario_id": "S06",
+    "question": "Comment ce module écran est-il connecté à la carte mère ?",
+    "photo": "photos/q17_schema_ecran.jpg",
+    "utilisateur": "tech_ecr_1",
+    "statut_attendu": "answered",
+    "citations_attendues": "schema_module_ecran p.1",
+    "outils_attendus": "",
+    "type_scenario": "photo"
+  },
+  "modele": "maintidoc-vl:q4",
+  "premiere_reponse": {
+    "fil": null,
+    "reponse": {
+      "status": "answered",
+      "answer": "Le module écran est connecté à la carte mère via la nappe FPC.",
+      "citations": [
+        {
+          "document_id": "schema_module_ecran",
+          "page": 1,
+          "element_id": "schema_module_ecran_p1_figure_1"
+        }
+      ],
+      "uncertainties": [
+        "Les voyants clignotent."
+      ],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": [
+        {
+          "texte": "Le module écran est connecté à la carte mère via la nappe FPC.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "schema_module_ecran",
+              "page": 1,
+              "element_id": "schema_module_ecran_p1_figure_1"
+            }
+          ]
+        },
+        {
+          "texte": "Le module écran est connecté à la carte mère via la nappe FPC.",
+          "nature": "photo",
+          "citations": []
+        },
+        {
+          "texte": "Le module écran est connecté à la carte mère via la nappe FPC.",
+          "nature": "hypothese",
+          "citations": []
+        }
+      ]
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": null,
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 3,
+      "appels_mcp": 0,
+      "latence_s": 1433.38,
+      "sources": 5,
+      "citations": 1,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "f9b5b5af6e004ddfbd9e6238d06a1aa1"
+  },
+  "apres_decision": {
+    "fil": null,
+    "reponse": {
+      "status": "answered",
+      "answer": "Le module écran est connecté à la carte mère via la nappe FPC.",
+      "citations": [
+        {
+          "document_id": "schema_module_ecran",
+          "page": 1,
+          "element_id": "schema_module_ecran_p1_figure_1"
+        }
+      ],
+      "uncertainties": [
+        "Les voyants clignotent."
+      ],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": [
+        {
+          "texte": "Le module écran est connecté à la carte mère via la nappe FPC.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "schema_module_ecran",
+              "page": 1,
+              "element_id": "schema_module_ecran_p1_figure_1"
+            }
+          ]
+        },
+        {
+          "texte": "Le module écran est connecté à la carte mère via la nappe FPC.",
+          "nature": "photo",
+          "citations": []
+        },
+        {
+          "texte": "Le module écran est connecté à la carte mère via la nappe FPC.",
+          "nature": "hypothese",
+          "citations": []
+        }
+      ]
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": null,
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 3,
+      "appels_mcp": 0,
+      "latence_s": 1433.38,
+      "sources": 5,
+      "citations": 1,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "f9b5b5af6e004ddfbd9e6238d06a1aa1"
+  },
+  "budget_secondes": 1800.0
+}

@@ -1,0 +1,112 @@
+{
+  "scenario": {
+    "scenario_id": "S03",
+    "question": "Quel type de rétroéclairage équipe le module ECR-B-02 ?",
+    "photo": "",
+    "utilisateur": "tech_ecr_1",
+    "statut_attendu": "answered",
+    "citations_attendues": "manuel_ecr_b02 p.1",
+    "outils_attendus": "",
+    "type_scenario": "simple"
+  },
+  "modele": "maintidoc-vl:q4",
+  "premiere_reponse": {
+    "fil": null,
+    "reponse": {
+      "status": "answered",
+      "answer": "Le module ECR-B-02 est un écran LCD 6,1 pouces à rétroéclairage LED.",
+      "citations": [
+        {
+          "document_id": "manuel_ecr_b02",
+          "page": 1,
+          "element_id": "manuel_ecr_b02_p1_texte_1"
+        }
+      ],
+      "uncertainties": [],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": [
+        {
+          "texte": "Le module ECR-B-02 est un écran LCD 6,1 pouces à rétroéclairage LED.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "manuel_ecr_b02",
+              "page": 1,
+              "element_id": "manuel_ecr_b02_p1_texte_1"
+            }
+          ]
+        },
+        {
+          "texte": "Le module ECR-B-02 est un écran LCD 6,1 pouces à rétroéclairage LED.",
+          "nature": "hypothese",
+          "citations": []
+        }
+      ]
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": null,
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 2,
+      "appels_mcp": 0,
+      "latence_s": 323.45,
+      "sources": 5,
+      "citations": 1,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "b1a4613fd11b42a1a5ff310d50a81b0f"
+  },
+  "apres_decision": {
+    "fil": null,
+    "reponse": {
+      "status": "answered",
+      "answer": "Le module ECR-B-02 est un écran LCD 6,1 pouces à rétroéclairage LED.",
+      "citations": [
+        {
+          "document_id": "manuel_ecr_b02",
+          "page": 1,
+          "element_id": "manuel_ecr_b02_p1_texte_1"
+        }
+      ],
+      "uncertainties": [],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": [
+        {
+          "texte": "Le module ECR-B-02 est un écran LCD 6,1 pouces à rétroéclairage LED.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "manuel_ecr_b02",
+              "page": 1,
+              "element_id": "manuel_ecr_b02_p1_texte_1"
+            }
+          ]
+        },
+        {
+          "texte": "Le module ECR-B-02 est un écran LCD 6,1 pouces à rétroéclairage LED.",
+          "nature": "hypothese",
+          "citations": []
+        }
+      ]
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": null,
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 2,
+      "appels_mcp": 0,
+      "latence_s": 323.45,
+      "sources": 5,
+      "citations": 1,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "b1a4613fd11b42a1a5ff310d50a81b0f"
+  },
+  "budget_secondes": 1800.0
+}

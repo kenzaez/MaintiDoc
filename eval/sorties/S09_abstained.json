@@ -1,0 +1,66 @@
+{
+  "scenario": {
+    "scenario_id": "S09",
+    "question": "Quelle est la tension de fin de charge du pack BAT-A-01 ?",
+    "photo": "",
+    "utilisateur": "tech_ecr_1",
+    "statut_attendu": "abstained",
+    "citations_attendues": "",
+    "outils_attendus": "",
+    "type_scenario": "acces_refuse"
+  },
+  "modele": "maintidoc-vl:q4",
+  "premiere_reponse": {
+    "fil": null,
+    "reponse": {
+      "status": "abstained",
+      "answer": "Je n'ai trouvé aucune information sur ce point dans les documents auxquels vous avez accès.",
+      "citations": [],
+      "uncertainties": [],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": []
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": null,
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 0,
+      "appels_mcp": 0,
+      "latence_s": 0.04,
+      "sources": 0,
+      "citations": 0,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "a2948f4e21f742319e98bbbe7a995706"
+  },
+  "apres_decision": {
+    "fil": null,
+    "reponse": {
+      "status": "abstained",
+      "answer": "Je n'ai trouvé aucune information sur ce point dans les documents auxquels vous avez accès.",
+      "citations": [],
+      "uncertainties": [],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": []
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": null,
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 0,
+      "appels_mcp": 0,
+      "latence_s": 0.04,
+      "sources": 0,
+      "citations": 0,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "a2948f4e21f742319e98bbbe7a995706"
+  },
+  "budget_secondes": 1800.0
+}

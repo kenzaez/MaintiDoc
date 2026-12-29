@@ -1,6 +1,6 @@
-"""Page de test de la recherche MaintiDoc.
+"""Page « Recherche » (livrable 2) : voir les passages retrouves, sans reponse redigee.
 
-    streamlit run ui/app_streamlit.py
+    streamlit run src/interface/app.py      puis page Recherche (adresse /recherche)
 
 L'API doit tourner (uvicorn src.api.app:app --port 8000). La page passe toujours par l'API :
 elle ne lit jamais Qdrant, PostgreSQL ou les fichiers du stockage directement.
@@ -17,7 +17,7 @@ from pathlib import Path
 import requests
 import streamlit as st
 
-RACINE = Path(__file__).resolve().parents[1]
+RACINE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE))
 from src.acces.utilisateurs import charger_utilisateurs  # noqa: E402
 from src.config import API_URL  # noqa: E402
@@ -26,7 +26,7 @@ DOSSIER_PHOTOS_DEMO = RACINE / "eval" / "photos"
 
 st.set_page_config(page_title="MaintiDoc - recherche", layout="wide")
 st.title("MaintiDoc : recherche multimodale")
-st.caption("Livrable 2 : recherche seule (pas encore de reponse generee). "
+st.caption("Recherche seule, sans reponse redigee. "
            "Chaque resultat est filtre selon les droits de l'utilisateur, avant la recherche.")
 
 params = st.query_params

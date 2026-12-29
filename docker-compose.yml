@@ -1,34 +1,112 @@
-# Services de MaintiDoc : Qdrant (vecteurs) et PostgreSQL (metadonnees).
-# Les mots de passe viennent du fichier .env (copier .env.example en .env), jamais du depot.
+# MaintiDoc complet :   cp .env.example .env   (remplir les valeurs "a_definir")   puis   docker compose up
 #
-# Fichiers (images des figures, pages, tableaux, photos) : MinIO etait prevu, mais ses images
-# Docker ne sont plus distribuees publiquement (pull refuse sur Docker Hub et quay.io, 11/2026).
-# Les fichiers sont donc stockes dans data/objets/ et servis uniquement par l'API, qui controle
-# l'acces (voir src/stockage/objets.py, remplacable par un stockage S3 sans toucher au reste).
+# Interface http://localhost:8501 · API http://localhost:8000/docs · MLflow http://localhost:5000
+# Premier lancement long : telechargement des modeles (~4 Go) puis ingestion du corpus.
+#
+# Les secrets viennent de .env a l'execution et ne vont qu'aux services qui en ont besoin.
+#
+# Ecart justifie : MinIO est absent. Ses images Docker ne sont plus distribuees publiquement (pull
+# refuse sur Docker Hub et quay.io, reverifie le 25/12/2026) ; un clone neuf ne demarrerait pas. Les
+# fichiers sont dans le volume "donnees" et servis par l'API seule, apres controle d'acces.
+
+x-app: &app
+  image: maintidoc:l3
+  build: .
+  restart: unless-stopped
+
+x-postgres: &postgres
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: ${POSTGRES_DB:-maintidoc}
+  POSTGRES_USER: ${POSTGRES_USER:-maintidoc}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?definir POSTGRES_PASSWORD dans .env}
+
 services:
   qdrant:
     image: qdrant/qdrant:v1.20.2
-    container_name: maintidoc-qdrant
-    ports:
-      - "6333:6333"   # API REST (tableau de bord : http://localhost:6333/dashboard)
-      - "6334:6334"   # API gRPC
-    volumes:
-      - qdrant_data:/qdrant/storage
+    ports: ["127.0.0.1:6333:6333", "127.0.0.1:6334:6334"]
+    volumes: ["qdrant_data:/qdrant/storage"]
     restart: unless-stopped
 
   postgres:
     image: postgres:17.6
-    container_name: maintidoc-postgres
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-maintidoc}
       POSTGRES_USER: ${POSTGRES_USER:-maintidoc}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?definir POSTGRES_PASSWORD dans .env}
-    ports:
-      - "${POSTGRES_PORT:-5433}:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
+    ports: ["127.0.0.1:${POSTGRES_PORT:-5433}:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      retries: 12
     restart: unless-stopped
+
+  ingestion:   # s'arrete une fois le corpus indexe ; ne refait rien aux lancements suivants
+    <<: *app
+    restart: "no"
+    command: python scripts/ingest.py --corpus corpus/ --si-vide
+    environment:
+      <<: *postgres
+      QDRANT_URL: http://qdrant:6333
+    volumes: ["donnees:/app/data", "modeles:/home/maintidoc/.cache"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      qdrant: {condition: service_started}
+
+  mcp:
+    <<: *app
+    command: python -m src.mcp_server.serveur
+    environment:
+      <<: *postgres
+      JETON_SECRET: ${JETON_SECRET:?definir JETON_SECRET dans .env}
+      MCP_ECOUTE: 0.0.0.0
+      MCP_HOTES: "mcp:*"      # joignable seulement par l'API, sur le reseau interne
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  mlflow:
+    <<: *app
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts --allowed-hosts "mlflow:5000,localhost:5000,127.0.0.1:5000"
+    ports: ["127.0.0.1:5000:5000"]
+    volumes: ["mlflow_data:/mlflow"]
+
+  api:
+    <<: *app
+    command: uvicorn src.api.app:app --host 0.0.0.0 --port 8000
+    environment:
+      <<: *postgres
+      JETON_SECRET: ${JETON_SECRET:?definir JETON_SECRET dans .env}
+      QDRANT_URL: http://qdrant:6333
+      MCP_URL: http://mcp:8001/mcp
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      # Dans un conteneur, "localhost" n'est pas votre PC : Ollama local = host.docker.internal
+      VLM_URL: ${VLM_URL_DOCKER:-http://host.docker.internal:11434/v1}
+      VLM_MODELE: ${VLM_MODELE:-Qwen/Qwen2.5-VL-7B-Instruct}
+      VLM_CLE: ${VLM_CLE:-}
+      VLM_COTE_IMAGE: ${VLM_COTE_IMAGE:-896}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["donnees:/app/data", "modeles:/home/maintidoc/.cache"]
+    depends_on:
+      ingestion: {condition: service_completed_successfully}
+      mcp: {condition: service_started}
+      mlflow: {condition: service_started}
+
+  interface:
+    <<: *app
+    command: streamlit run src/interface/app.py --server.address 0.0.0.0 --server.port 8501 --server.headless true
+    environment:
+      API_URL: http://api:8000
+    ports: ["127.0.0.1:8501:8501"]
+    depends_on:
+      api: {condition: service_started}
 
 volumes:
   qdrant_data:
   postgres_data:
+  donnees:
+  modeles:
+  mlflow_data:

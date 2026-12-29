@@ -1,0 +1,210 @@
+{
+  "scenario": {
+    "scenario_id": "S05",
+    "question": "Que signifie ce voyant ?",
+    "photo": "photos/s05_station_illisible.jpg",
+    "utilisateur": "tech_bat_1",
+    "statut_attendu": "needs_clarification",
+    "citations_attendues": "",
+    "outils_attendus": "",
+    "type_scenario": "image_ambigue"
+  },
+  "modele": "maintidoc-vl:q4",
+  "premiere_reponse": {
+    "fil": null,
+    "reponse": {
+      "status": "answered",
+      "answer": "Le voyant vert allumé signifie que la charge est en cours, aucun défaut. Le voyant orange allumé signifie que le pack est hors plage de température (0 à 45 °C). Le voyant rouge allumé signifie que le pack a un défaut, lire le code BMS.",
+      "citations": [
+        {
+          "document_id": "manuel_station_charge_bat",
+          "page": 1,
+          "element_id": "manuel_station_charge_bat_p1_figure_1"
+        },
+        {
+          "document_id": "manuel_bat_a01",
+          "page": 3,
+          "element_id": "manuel_bat_a01_p3_figure_1"
+        },
+        {
+          "document_id": "manuel_bat_a01",
+          "page": 3,
+          "element_id": "manuel_bat_a01_p3_tableau_1"
+        }
+      ],
+      "uncertainties": [
+        "Voyant vert clignote"
+      ],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": [
+        {
+          "texte": "Le voyant vert allumé signifie que la charge est en cours, aucun défaut.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "manuel_station_charge_bat",
+              "page": 1,
+              "element_id": "manuel_station_charge_bat_p1_figure_1"
+            },
+            {
+              "document_id": "manuel_bat_a01",
+              "page": 3,
+              "element_id": "manuel_bat_a01_p3_figure_1"
+            },
+            {
+              "document_id": "manuel_bat_a01",
+              "page": 3,
+              "element_id": "manuel_bat_a01_p3_tableau_1"
+            }
+          ]
+        },
+        {
+          "texte": "Le voyant orange allumé signifie que le pack est hors plage de température (0 à 45 °C).",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "manuel_bat_a01",
+              "page": 3,
+              "element_id": "manuel_bat_a01_p3_tableau_1"
+            }
+          ]
+        },
+        {
+          "texte": "Le voyant rouge allumé signifie que le pack a un défaut, lire le code BMS.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "manuel_station_charge_bat",
+              "page": 1,
+              "element_id": "manuel_station_charge_bat_p1_figure_1"
+            },
+            {
+              "document_id": "manuel_bat_a01",
+              "page": 3,
+              "element_id": "manuel_bat_a01_p3_figure_1"
+            },
+            {
+              "document_id": "manuel_bat_a01",
+              "page": 3,
+              "element_id": "manuel_bat_a01_p3_tableau_1"
+            }
+          ]
+        }
+      ]
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": null,
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 3,
+      "appels_mcp": 0,
+      "latence_s": 1595.9,
+      "sources": 5,
+      "citations": 3,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "4586acf87d9a4fc1a4f495a2b0a07ca0"
+  },
+  "apres_decision": {
+    "fil": null,
+    "reponse": {
+      "status": "answered",
+      "answer": "Le voyant vert allumé signifie que la charge est en cours, aucun défaut. Le voyant orange allumé signifie que le pack est hors plage de température (0 à 45 °C). Le voyant rouge allumé signifie que le pack a un défaut, lire le code BMS.",
+      "citations": [
+        {
+          "document_id": "manuel_station_charge_bat",
+          "page": 1,
+          "element_id": "manuel_station_charge_bat_p1_figure_1"
+        },
+        {
+          "document_id": "manuel_bat_a01",
+          "page": 3,
+          "element_id": "manuel_bat_a01_p3_figure_1"
+        },
+        {
+          "document_id": "manuel_bat_a01",
+          "page": 3,
+          "element_id": "manuel_bat_a01_p3_tableau_1"
+        }
+      ],
+      "uncertainties": [
+        "Voyant vert clignote"
+      ],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": [
+        {
+          "texte": "Le voyant vert allumé signifie que la charge est en cours, aucun défaut.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "manuel_station_charge_bat",
+              "page": 1,
+              "element_id": "manuel_station_charge_bat_p1_figure_1"
+            },
+            {
+              "document_id": "manuel_bat_a01",
+              "page": 3,
+              "element_id": "manuel_bat_a01_p3_figure_1"
+            },
+            {
+              "document_id": "manuel_bat_a01",
+              "page": 3,
+              "element_id": "manuel_bat_a01_p3_tableau_1"
+            }
+          ]
+        },
+        {
+          "texte": "Le voyant orange allumé signifie que le pack est hors plage de température (0 à 45 °C).",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "manuel_bat_a01",
+              "page": 3,
+              "element_id": "manuel_bat_a01_p3_tableau_1"
+            }
+          ]
+        },
+        {
+          "texte": "Le voyant rouge allumé signifie que le pack a un défaut, lire le code BMS.",
+          "nature": "source",
+          "citations": [
+            {
+              "document_id": "manuel_station_charge_bat",
+              "page": 1,
+              "element_id": "manuel_station_charge_bat_p1_figure_1"
+            },
+            {
+              "document_id": "manuel_bat_a01",
+              "page": 3,
+              "element_id": "manuel_bat_a01_p3_figure_1"
+            },
+            {
+              "document_id": "manuel_bat_a01",
+              "page": 3,
+              "element_id": "manuel_bat_a01_p3_tableau_1"
+            }
+          ]
+        }
+      ]
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": null,
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 3,
+      "appels_mcp": 0,
+      "latence_s": 1595.9,
+      "sources": 5,
+      "citations": 3,
+      "affirmations_rejetees": 0
+    },
+    "run_id": "4586acf87d9a4fc1a4f495a2b0a07ca0"
+  },
+  "budget_secondes": 1800.0
+}

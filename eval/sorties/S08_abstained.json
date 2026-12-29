@@ -1,0 +1,70 @@
+{
+  "scenario": {
+    "scenario_id": "S08",
+    "question": "Que signifie un voyant orange fixe sur le banc d'affichage ?",
+    "photo": "",
+    "utilisateur": "tech_ecr_1",
+    "statut_attendu": "needs_clarification",
+    "citations_attendues": "manuel_ecr_a01 p.3 ; manuel_ecr_b02 p.2",
+    "outils_attendus": "",
+    "type_scenario": "equipement_ambigu"
+  },
+  "modele": "maintidoc-vl:q4",
+  "premiere_reponse": {
+    "fil": null,
+    "reponse": {
+      "status": "abstained",
+      "answer": "Des documents proches ont été trouvés, mais je n'ai pas pu vérifier une réponse à partir de leur contenu.",
+      "citations": [],
+      "uncertainties": [
+        "2 affirmation(s) retirée(s) : non soutenue(s) par les documents."
+      ],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": []
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": null,
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 2,
+      "appels_mcp": 0,
+      "latence_s": 319.93,
+      "sources": 5,
+      "citations": 0,
+      "affirmations_rejetees": 2
+    },
+    "run_id": "de739cd1fdf44d67a57ba846dc8e484d"
+  },
+  "apres_decision": {
+    "fil": null,
+    "reponse": {
+      "status": "abstained",
+      "answer": "Des documents proches ont été trouvés, mais je n'ai pas pu vérifier une réponse à partir de leur contenu.",
+      "citations": [],
+      "uncertainties": [
+        "2 affirmation(s) retirée(s) : non soutenue(s) par les documents."
+      ],
+      "clarification_question": null,
+      "proposed_action": null,
+      "affirmations": []
+    },
+    "historique": null,
+    "ticket_cree": null,
+    "empreinte": null,
+    "erreur": null,
+    "appels_outils": [],
+    "mesures": {
+      "appels_modele": 2,
+      "appels_mcp": 0,
+      "latence_s": 319.93,
+      "sources": 5,
+      "citations": 0,
+      "affirmations_rejetees": 2
+    },
+    "run_id": "de739cd1fdf44d67a57ba846dc8e484d"
+  },
+  "budget_secondes": 1800.0
+}

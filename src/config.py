@@ -19,7 +19,7 @@ def _charger_env(fichier: Path = RACINE / ".env") -> None:
 
 _charger_env()
 
-QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")
+QDRANT_URL = os.getenv("QDRANT_URL", "http://127.0.0.1:6333")
 COLLECTION_TEXTE = os.getenv("COLLECTION_TEXTE", "maintidoc_texte")
 COLLECTION_IMAGE = os.getenv("COLLECTION_IMAGE", "maintidoc_image")
 
@@ -37,11 +37,25 @@ RRF_K = int(os.getenv("RRF_K", "60"))
 
 # PostgreSQL : metadonnees des documents et des elements
 POSTGRES = dict(
-    host=os.getenv("POSTGRES_HOST", "localhost"),
+    host=os.getenv("POSTGRES_HOST", "127.0.0.1"),
     port=int(os.getenv("POSTGRES_PORT", "5433")),
     dbname=os.getenv("POSTGRES_DB", "maintidoc"),
     user=os.getenv("POSTGRES_USER", "maintidoc"),
     password=os.getenv("POSTGRES_PASSWORD", ""),
+    connect_timeout=10,  # sans limite, une base injoignable bloque la demande indefiniment
 )
 
-API_URL = os.getenv("API_URL", "http://localhost:8000")
+API_URL = os.getenv("API_URL", "http://127.0.0.1:8000")
+
+# Modele vision-langage : toute API compatible OpenAI (voir src/generation/modele.py)
+VLM_URL = os.getenv("VLM_URL", "http://127.0.0.1:11434/v1")
+VLM_MODELE = os.getenv("VLM_MODELE", "Qwen/Qwen2.5-VL-7B-Instruct")
+VLM_CLE = os.getenv("VLM_CLE") or "non-requise"
+
+# MLflow : versions et mesures de chaque execution (jamais le contenu des echanges)
+MLFLOW_TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI", f"sqlite:///{(RACINE / 'mlruns' / 'mlflow.db').as_posix()}")
+MLFLOW_EXPERIENCE = os.getenv("MLFLOW_EXPERIENCE", "maintidoc-agent")
+
+# Serveur MCP (historique et tickets) et sauvegarde de l'etat de l'agent
+MCP_URL = os.getenv("MCP_URL", "http://127.0.0.1:8001/mcp")
+ETAT_AGENT = Path(os.getenv("ETAT_AGENT", RACINE / "data" / "agent" / "etat.db"))
